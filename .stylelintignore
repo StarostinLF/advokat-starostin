@@ -1,3 +1,2 @@
 **/*.min.css
 app/styles/tailwind.css
-app/styles/config/_mixins.scss

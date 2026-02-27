@@ -1,7 +1,17 @@
 @import 'tailwindcss';
 
 @theme {
-	--color-midnight: #121063;
-	--color-tahiti: #3ab7bf;
-	--color-bermuda: #78dcca;
+	--color-accent: #d96e30;
+}
+
+@layer base {
+	:focus {
+		outline: none !important;
+		box-shadow: none !important;
+	}
+
+	*:focus {
+		--tw-ring-offset-shadow: 0 0 transparent !important;
+		--tw-ring-shadow: 0 0 transparent !important;
+	}
 }
