@@ -1,16 +1,20 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
-import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 
 const eslintConfig = defineConfig([
 	...nextVitals,
-	...nextTs,
 	prettier,
 	{
+		settings: {
+			'import/internal-regex': '^@/',
+			'import/resolver': {
+				node: {
+					extensions: ['.js', '.jsx', '.mjs'],
+				},
+			},
+		},
 		rules: {
-			'@typescript-eslint/no-empty-object-type': 'warn',
-			'@typescript-eslint/no-unused-vars': 'warn',
 			'import/order': [
 				'warn',
 				{

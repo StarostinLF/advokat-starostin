@@ -1,40 +1,42 @@
 # Лендинг для адвоката
 
-Данный проект представляет собой лендинг для адвоката и включает в себя информацию об юридические услуги, контактные данные и другие сведения об адвокате.
+Лендинг юридических услуг адвоката города Москвы Старостина Фёдора Николаевича: информация о специализациях, опыте практики, формате работы и контактах.
+
+Сайт в продакшене: [advokat-starostin.ru](https://advokat-starostin.ru/)
 
 ## Стек технологий
 
-- `Next.js`
+- `Next.js` (App Router, Static Export)
+- `React`
 - `Tailwind CSS`
-- `ESlint`
-- `Stylelint`
+- `Motion`
+- `ESLint` & `Prettier`
 
 ## Структура проекта
 
 - [`app/`](app): основная папка веб-приложения
-  - [`app/(components)/`](<app/(components)>): компоненты
-  - [`app/icons/`](app/icons): иконки
-  - [`app/styles/tailwind.css`](app/styles/tailwind.css): конфигуратор стилей `Tailwind CSS`
-  - [`app/layout.jsx`](app/layout.jsx): корневой лейаут
-  - [`app/manifest.js`](app/manifest.js): файл генерации `manifest`
+  - [`app/components/`](app/components): секции и UI-компоненты
+  - [`app/icons/`](app/icons): SVG-иконки
+  - [`app/styles/tailwind.css`](app/styles/tailwind.css): конфигурация стилей `Tailwind CSS`
+  - [`app/layout.jsx`](app/layout.jsx): корневой лейаут, метаданные и аналитика
+  - [`app/manifest.js`](app/manifest.js): генерация `manifest.webmanifest`
   - [`app/page.jsx`](app/page.jsx): главная страница
-  - [`app/robots.js`](app/robots.js): файл правил для роботов
-  - [`app/sitemap.js`](app/sitemap.js): файл генерации `sitemap`
-- [`lib/`](lib): библиотеки и утилиты
-- [`public/`](public): статические файлы
-- [`.gitignore`](.gitignore): игнорирование файлов для `Git`
-- [`.stylelintignore`](.stylelintignore): игнорирование файлов стилей
-- [`eslint.config.mjs`](eslint.config.mjs): конфигуратор `ESlint`
-- [`next.config.mjs`](next.config.mjs): конфигуратор `Next.js`
-- [`package.json`](package.json): информация о проекте, список зависимостей и скрипты
-- [`postcss.config.mjs`](postcss.config.mjs)
-- [`prettier.config.mjs`](prettier.config.mjs): конфигуратор `Prettier`
-- [`stylelint.config.mjs`](stylelint.config.mjs): конфигуратор `Stylelint`
-- [`jsconfig.json`](jsconfig.json): конфигуратор `JavaScript`
+  - [`app/robots.js`](app/robots.js): правила индексации `robots.txt`
+  - [`app/sitemap.js`](app/sitemap.js): генерация карты сайта `sitemap.xml`
+- [`lib/`](lib): константы, шрифты и JSON-LD микроразметка
+  - [`lib/constants.js`](lib/constants.js): базовые SEO-константы
+  - [`lib/fonts.js`](lib/fonts.js): подключение шрифта через `next/font/google`
+  - [`lib/structured-data.js`](lib/structured-data.js): структурированные данные Schema.org (JSON-LD)
+- [`public/`](public): статические файлы и OG-изображения
+- [`eslint.config.mjs`](eslint.config.mjs): конфигурация `ESLint`
+- [`next.config.mjs`](next.config.mjs): конфигурация `Next.js`
+- [`postcss.config.mjs`](postcss.config.mjs): конфигурация `PostCSS`
+- [`prettier.config.mjs`](prettier.config.mjs): конфигурация `Prettier`
+- [`jsconfig.json`](jsconfig.json): алиасы путей (`@/*`)
 
 ## Скрипты
 
-### Установка проекта
+### Установка зависимостей
 
 ```bash
 npm i
@@ -46,13 +48,13 @@ npm i
 npm run dev
 ```
 
-### Запуск линтеров кода и стилей
+### Запуск линтера
 
 ```bash
 npm run lint
 ```
 
-### Сборка проекта для продакшена
+### Сборка статического бандла
 
 ```bash
 npm run build
